@@ -4,6 +4,8 @@ import { GRBPWR_PACK } from "@/brands/grbpwr/config";
 import { GRBPWR_OFFER_POLICY } from "@/brands/grbpwr/structured-data";
 import { LANGUAGE_CODE_TO_ID } from "@/constants";
 
+import { colorwayColorName } from "@/lib/api-adapters/colorway";
+
 // schema.org Product/Offer JSON-LD for product pages. Gives search engines (and
 // AI agents) machine-readable price/availability/brand — the "commerce signal"
 // the site was missing. Read-only, derived from the product the page already
@@ -142,8 +144,7 @@ export function productJsonLd(
     : [];
 
   const description = (t?.description || "").trim();
-  // The lean projection exposes the colour code only (no resolved dictionary name).
-  const color = p.colorCode?.trim();
+  const color = colorwayColorName(p);
 
   const productNode = {
     "@type": "Product",

@@ -53,5 +53,18 @@ export function heroColorwayToStorefront(
     // gate fields unset keeps isProductLocked → false for every hero card.
     locked: undefined,
     requiredTier: undefined,
+    // The hero's common_Colorway carries no display name; cards don't print one.
+    displayName: undefined,
   };
+}
+
+// colorwayColorName is the colour a shopper reads: the colourway's own display
+// name. The family code («BLK») is the fallback for a response without the name
+// (a backend older than the field).
+export function colorwayColorName(
+  colorway: Pick<StorefrontColorway, "displayName" | "colorCode"> | undefined,
+): string | undefined {
+  return (
+    colorway?.displayName?.trim() || colorway?.colorCode?.trim() || undefined
+  );
 }

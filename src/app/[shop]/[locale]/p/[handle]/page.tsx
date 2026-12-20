@@ -3,6 +3,7 @@ import { notFound } from "next/dist/client/components/not-found";
 import { GENDER_MAP_REVERSE, LANGUAGE_CODE_TO_ID } from "@/constants";
 
 import { serviceClient } from "@/lib/api";
+import { colorwayColorName } from "@/lib/api-adapters/colorway";
 import { generateCommonMetadata } from "@/lib/common-metadata";
 import { setRequestShopFrom } from "@/lib/shop/request-host";
 import { getShopMeta } from "@/lib/shop/server";
@@ -49,7 +50,7 @@ export async function generateMetadata({
     (t) => t.languageId === localeId,
   )?.description;
 
-  const color = colorway?.colorCode;
+  const color = colorwayColorName(colorway);
   // Use the product's thumbnail (compressed) as the link-preview image, falling
   // back to the first gallery media if no thumbnail is set.
   const productImage =

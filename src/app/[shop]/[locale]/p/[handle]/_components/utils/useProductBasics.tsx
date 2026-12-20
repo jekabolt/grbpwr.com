@@ -1,6 +1,7 @@
 import { StorefrontColorway } from "@/api/proto-http/frontend";
 import { useTranslations } from "next-intl";
 
+import { colorwayColorName } from "@/lib/api-adapters/colorway";
 import { useTranslationsStore } from "@/lib/stores/translations/store-provider";
 import { formatPreorderDate } from "@/app/[shop]/[locale]/(checkout)/cart/_components/utils";
 
@@ -28,7 +29,7 @@ export function useProductBasics({ product }: { product: StorefrontColorway }) {
     name,
     description: currentTranslation?.description,
     gender: display?.targetGender,
-    color: product.colorCode,
+    color: colorwayColorName(product),
     productCategory: topCategory || "",
     productSubCategory: subCategory || "",
     collection: display?.collectionCode,
