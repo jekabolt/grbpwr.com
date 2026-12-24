@@ -40,6 +40,6 @@ move that reads as a default theme rather than an authored object.
    touch targets meet the bar without compromising the look.
 
 ## Accessibility & Inclusion
-Target WCAG 2.1 AA. Known gaps to close: visible keyboard focus (currently stripped
-globally), contrast of muted/inactive text and disabled states, touch-target sizing,
+Target WCAG 2.1 AA. Verify keyboard focus against [DESIGN.md](DESIGN.md) for both
+interactive controls and text inputs. Check contrast of muted/inactive text and disabled states, touch-target sizing,
 and `prefers-reduced-motion` coverage for the threshold/loading animations.
