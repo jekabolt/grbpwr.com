@@ -52,15 +52,15 @@ Local development defaults to the beta backend through the committed
 need:
 
 ```bash
-NEXT_PUBLIC_BACKEND_URL=https://backend-beta.grbpwr.com
+NEXT_PUBLIC_BACKEND_URL=https://api.beta.lekalo.studio
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=...      # address autocomplete in checkout
 NEXT_PUBLIC_GTM_ID=GTM-...               # analytics (optional in dev)
 ```
 
 The dev server refuses to start if `NEXT_PUBLIC_BACKEND_URL` points to
-`backend.grbpwr.com`. For deliberate read-only production inspection, start it
-with `ALLOW_PROD_BACKEND=1 pnpm dev`. Personal overrides such as `.env.local` are
+a production host listed in [the development guard](scripts/assert-safe-backend.ts).
+Only use `ALLOW_PROD_BACKEND=1` with explicit owner approval. Personal overrides such as `.env.local` are
 gitignored; never commit secrets. The committed `.env.development` and
 `.env.example` contain safe defaults only.
 
@@ -73,7 +73,7 @@ gitignored; never commit secrets. The committed `.env.development` and
 | `pnpm start`    | Serve the production build                                        |
 | `pnpm lint`     | Run ESLint (`next lint`)                                          |
 | `pnpm format`   | Format the codebase with Prettier                                |
-| `pnpm gen`      | Pull latest `proto` and regenerate the API client                |
+| `pnpm test`     | Run the shop tests                                                |
 | `make init`     | Init submodules, clean, and generate proto                       |
 | `make proto`    | Regenerate the API client only (`buf generate`)                  |
 
@@ -107,10 +107,10 @@ The HTTP client in `src/api/proto-http/` is **generated** from the `proto`
 submodule — edit the schema upstream, then regenerate:
 
 ```bash
-pnpm gen        # pulls proto + buf generate
+git submodule update --init --recursive proto  # clean checkout at the pinned revision
+make proto
 ```
 
 ## Deployment
 
-Deployed on Vercel. `master` is the main branch; `beta` is the integration/preview
-branch. Pushes to tracked branches produce Vercel preview deployments.
+Vercel hosts the storefront. Follow the [workspace workflow](AGENTS.md#workspace-workflow) for releases.

@@ -4,6 +4,12 @@ Guidance for working in this repository. Keep changes minimal, match surrounding
 code, and respect the brand's brutalist design language (see `DESIGN.md` /
 `PRODUCT.md` — polish fixes defects, it never softens the visual language).
 
+## Workspace workflow
+
+In the shared grbpwr workspace, read the workspace `AGENTS.md` before starting work.
+It governs approvals, Git, checks, worker use and releases. In a standalone checkout,
+confirm the deployment target and authorization with a maintainer before any release.
+
 ## What this is
 
 `grbpwr.com` — the grbpwr label's storefront and archive. Next.js 15 App Router,
@@ -17,10 +23,12 @@ pnpm dev        # dev server (Turbopack) on :3000
 pnpm build      # production build — use to verify type/build correctness
 pnpm lint       # next lint (ESLint)
 pnpm format     # Prettier (import sort + tailwind class sort)
-pnpm gen        # regenerate API client from the proto submodule
+make proto      # regenerate from the pinned proto submodule
 ```
 
-There is **no test suite**. Verify changes with `pnpm build` and by running the app.
+Run `pnpm exec tsc --noEmit` and `pnpm lint`. Run `pnpm test` for the shop tests
+in `src/lib/shop`. [CI](.github/workflows/check.yml) checks types and lint.
+Verify build changes with `pnpm build` against a reachable backend.
 
 ## Architecture
 
@@ -34,7 +42,7 @@ There is **no test suite**. Verify changes with `pnpm build` and by running the 
   add it to **every** locale file (`en` is the source of truth; mirror the shape).
 - **API client** — `src/api/proto-http/` is **generated** from the `proto`
   submodule via `buf`. Do **not** edit it by hand; change the schema upstream and
-  run `pnpm gen`.
+  follow [the regeneration steps](README.md#api-client).
 - **State & data** — Zustand stores in `src/lib/stores/` for client state;
   TanStack Query (provider in `src/providers/`) for server data. Domain logic
   (cart, checkout, shipment, analytics) lives in `src/lib/`.
@@ -51,16 +59,15 @@ There is **no test suite**. Verify changes with `pnpm build` and by running the 
   shadows, or gradients.
 - **Accessibility matters.** Maintain visible focus, contrast, touch targets, and
   `prefers-reduced-motion` handling (see the a11y notes in `PRODUCT.md`).
-- **Env vars** are all `NEXT_PUBLIC_*` (browser-visible); see `README.md`. Never
-  commit `.env`.
+- **Configuration** — `NEXT_PUBLIC_*` values are browser-visible. Keep server secrets
+  such as build credentials private. See [environment setup](README.md#environment).
+- Keep brand-specific behaviour in `src/brands/grbpwr`.
 - **Formatting:** run `pnpm format` before committing; Prettier sorts imports and
   Tailwind classes.
 
 ## Gotchas
 
-- `proto/` is a git **submodule** — after pulling, run `make submodules` (or
-  `git submodule update --init --recursive`) if `src/api/proto-http/` looks stale,
-  then `pnpm gen`.
-- The `master` branch is primary; `beta` is the integration/preview branch.
+- `pnpm gen` pulls `main` inside the submodule and can move the pin. Use `make proto`
+  for normal regeneration. Check `git status --short` before committing.
 - `.agents/`, `.impeccable/`, `memory/`, and `skills-lock.json` are **local design
   tooling/artifacts** — gitignored and must not be committed.
